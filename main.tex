@@ -1,0 +1,1401 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Halperin's Toral Rank Conjecture in Rank Four},
+  pdfauthor={Qian Peng and Peiwei Wu}}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\fh}{\mathfrak h}
+\newcommand{\fz}{\mathfrak z}
+\newcommand{\HU}{H_U}
+\newcommand{\Cech}{\v{C}ech}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\soc}{soc}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+
+\title{Halperin's Toral Rank Conjecture in Rank Four}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(A\) be a nonnegatively graded unital commutative differential graded
+algebra over a field \(k\) of characteristic zero, with
+\(0<\dim_k H(A)<\infty\). For any four closed elements of degree two,
+adjoining exterior primitives \(e_1,\ldots,e_4\) gives
+\(\dim_k H(A\otimes_k\Lambda(e_1,\ldots,e_4))\ge16\).
+This proves Halperin's toral rank conjecture in rank four, without
+formality, Poincar\'e duality, nilpotency or spectral sequence collapse
+hypotheses. A smaller fiber would force a rank-two summand in one of the
+kernel bundles of a minimal free model on punctured affine four-space.
+The two-by-two trace identity turns its determinant pairing into a perfect
+product pairing. Lifting fiber duality then makes the odd kernel a
+symplectic plane on which self-adjoint multiplication acts by scalars.
+The resulting complete intersection gives a Koszul model with fiber
+dimension \(32\). We also prove the center bound for three-step nilpotent
+Lie algebras when the abelianization of the central quotient has dimension
+at most \(16\) or the center has dimension at most \(120\), without a grading
+assumption. We also give a short primitive-root proof of the Deninger--Singhof top-layer
+bound in arbitrary step and a homogenization test in step four.
+\end{abstract}
+
+\section{Introduction and main results}
+
+How small can the cohomology of a space be if a torus acts on it with
+finite stabilizers? Halperin's 1985 toral rank conjecture
+\cite[Problem~1.4]{Hal} predicts that an almost free action of \(T^r\)
+on a nonempty finite CW complex \(X\) forces
+\[
+                    \dim_{\Q} H^*(X;\Q)\ \ge\ 2^r .
+\]
+The translation action on the torus attains the bound.
+Halperin \cite[\S8]{Hal87} formulated an algebraic version for Koszul
+extensions of augmented commutative differential graded algebras;
+see also \cite[Conjectures~7.20--7.21]{FOT}.
+The cases \(r\le3\) follow from the work of Allday and Puppe
+\cite{APbounds,AP} and Puppe \cite[Theorem~1.1]{Puppe}. In general
+rank four, the linear lower bounds of Puppe \cite{Puppe} and Amann
+\cite[Theorem~A]{Amann12} give \(10\); under additional hypotheses,
+Puppe \cite[Corollary~5.2]{Puppe} establishes \(2^r\) when the minimal
+Hirsch--Brown model itself carries a compatible strict DGA structure,
+and Ben El Krafi, Hilali and Mamouni \cite[Proposition~B]{BHM} treated
+manifolds of dimension less than \(16\) and rational toral rank four.
+We prove the rank-four inequality in full generality by studying the
+homotopy-transferred product on a minimal free model of the Borel
+construction.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Let \(k\) be a field of characteristic zero and \(A\) a nonnegatively
+graded unital commutative differential graded \(k\)-algebra with
+\(0<\dim_k H(A)<\infty\). Given closed elements
+\(a_1,a_2,a_3,a_4\in A^2\), set
+\[
+ C=A\otimes_k\Lambda(e_1,e_2,e_3,e_4),\qquad
+ |e_i|=1,\qquad d|_A=d_A,\qquad de_i=a_i .
+\]
+Then \(\dim_k H(C)\ge16\). The \(a_i\) may be dependent or zero.
+Equality holds for \(A=k\).
+\end{theorem}
+
+Here and below commutativity includes the Koszul sign, differentials
+raise degree by one, and dimensions of cohomology are total dimensions
+unless a degree is indicated. Write
+\[
+ S=k[t_1,t_2,t_3,t_4],\quad |t_i|=2,\quad \fm=(t_1,t_2,t_3,t_4),
+ \qquad K=(S\otimes_k\Lambda(e_1,\ldots,e_4),\,de_i=t_i).
+\]
+The map \(t_i\mapsto a_i\) makes \(A\) an algebra over \(S\), with
+\(dS=0\), and \(C=A\otimes_S K\). The augmentation \(K\to k\)
+is a quasi-isomorphism, as is seen by tensoring the four one-variable
+Koszul resolutions over \(k\).
+
+\begin{corollary}[Halperin's conjecture in rank four]\label{cor:torus}
+Let \(X\) be nonempty and admit a rational \(T^4\)-Borel CDGA model
+\(S\to A\) with \(k=\Q\), \(0<\dim_{\Q}H(A)<\infty\), and rational
+fiber model \(A\otimes_S K\). Then
+\(\dim_{\Q}H^*(X;\Q)\ge16\).
+This includes almost free \(T^4\)-actions on finite CW complexes and,
+more generally, on spaces of finite rational type with finite rational
+Borel cohomology. For every relative Sullivan algebra
+\(A=S\otimes\Lambda V\) with finite nonzero cohomology the same bound
+holds for \(H(A/\fm A)\).
+\end{corollary}
+
+\begin{proof}
+For an action, take the map \(X_{T^4}\to BT^4\) from the Borel
+construction. The pullback of the universal principal bundle has total
+space \(ET^4\times X\simeq X\). In the rational model of this pullback
+the four circle generators transgress to the images of the polynomial
+generators of \(H^*(BT^4;\Q)\). Indeed \(K\) models the universal
+bundle over \(S\), and the pullback theorem applies over the simply
+connected base \(BT^4\) \cite{FHT,FOT}. This gives the stated fiber
+model, componentwise if necessary. For an almost free action on a finite
+CW complex the finiteness of rational Borel cohomology is the usual
+finiteness theorem for torus actions \cite{AP}. Theorem~\ref{thm:main}
+now applies.
+
+For the last assertion consider the augmentation
+\(A\otimes_S K\to A/\fm A\). Order the Sullivan generators so that
+each differential uses only earlier generators. Initially the comparison
+is \(K\to k\). At a successor stage filter both sides by powers up to
+\(p\) of the new generator. The new part of the differential lowers
+this power, so each nonzero quotient is a shift of the previous
+comparison. Induction on \(p\) and passage to the union prove the
+assertion at this stage. At limit stages use exactness of filtered
+unions once more.
+\end{proof}
+
+\subsection*{The role of the product}
+Filtering \(C\) by exterior degree gives a spectral sequence with
+\(E_1=H(A)\otimes_k\Lambda(e_1,\ldots,e_4)\). Its next page is
+\(\Tor^S_*(H(A),k)\), with internal degree minus homological degree
+as total degree. For a polynomial ring in \(r\) variables over a field
+of characteristic different from two, Walker's total rank theorem
+\cite{Walker}, applied at the homogeneous maximal ideal, gives a lower
+bound \(2^r\) for the total Betti number of any nonzero graded module
+of finite length supported there. This proves the desired bound when
+the Borel model is formal as a differential module over the polynomial
+ring. Amann and Zoller \cite[Theorem~A]{AZ} treat, in particular,
+actions with formal Borel construction and the more general cases of
+module formality and formal core. In general a later differential can
+lower the total dimension, as Example~\ref{ex:nonformal} illustrates.
+
+The distinction between a resolution and a differential module is
+essential here \cite{ABI}. In characteristic two VandeBogert and
+Walker \cite{VW} proved the total rank conjecture for modules, and
+VandeBogert \cite[Theorem~A]{VB} obtained the codimension bound for
+differential modules admitting a finite projective flag over a regular
+Noetherian domain of characteristic two. This last result includes the
+elementary abelian \(2\)-group case of Carlsson's conjecture
+\cite{Carlsson}. In characteristic different from two, Iyengar and
+Walker \cite[Corollary~4.7]{IW} constructed semifree differential
+modules of rank less than \(2^r\) over a polynomial ring on \(r\ge8\)
+degree-two variables, with cohomology a copy of the field in each of
+degrees zero and three. We shall need multiplication even after we have
+obtained a perfect pairing of cohomology groups. A different enlargement
+of the problem replaces principal bundles by general torus fibrations.
+Amann's counterexamples in every rank \(r\ge5\) \cite{Amann} concern
+this enlargement. In Theorem~\ref{thm:main} every \(de_i\) belongs to
+the base algebra.
+
+\subsection*{Outline of the proof}
+A minimal free differential \(S\)-module modeling \(A\) has
+\(\dim_k H(C)\) generators. Off the origin its two parity maps form
+an exact periodic complex. The intermediate cohomology of each kernel
+bundle recovers both parities of \(H(A)\). Two lines split off, one
+from the unit and one from a generator of highest degree. If the fiber
+had dimension below \(16\), one kernel would consequently have a
+rank-two summand with split complement. Its determinant pairs the even
+and odd cohomology of \(A\). The trace identity on this summand lets us
+replace that pairing by evaluation of products against a single
+functional.
+
+Duality passes through every differential of the exterior filtration.
+We lift the resulting fiber pairing to the minimal free module and
+obtain an alternating form on the odd kernel. The ranks now force this
+kernel to be a plane. Each even multiplication operator has a
+self-adjoint representative, hence acts on the plane by a scalar.
+It follows that the even cohomology is cyclic over \(S\). Two extensions
+by lines present its annihilator by four equations. The resulting
+Koszul model has one additional closed odd generator, forcing the
+fiber dimension to be \(32\).
+
+\begin{example}[A nonformal base with a higher differential]\label{ex:nonformal}
+Take \(A=\Lambda(x_0,x_1,x_2,x_3,y)\) on degree-one generators with
+\(dx_i=0\) and \(dy=x_0x_1\). The triple Massey product
+\(\langle[x_0],[x_0],[x_1]\rangle\) contains \(\pm[x_0y]\).
+Neither boundaries nor the indeterminacy
+\([x_0]H^1(A)+H^1(A)[x_1]\) have a \(y\)-term. Thus the product
+excludes zero and \(A\) is nonformal.
+
+Set \(de_{ij}=a_{ij}=x_ix_j\) for \(ij=02,03,12,13\).
+With the filtration by exterior degree at most \(p\), one has
+\[
+ d\bigl(x_0e_{12}e_{13}+yx_2e_{13}-yx_3e_{12}\bigr)
+       =-2yx_1x_2x_3 .
+\]
+The terms of exterior degree one in the differential cancel, so the
+leading term represents a cycle on \(E_1\). The right side is nonzero in
+\(H^4(A)/\sum_{ij}[a_{ij}]H^2(A)\). Indeed the \(y\)-parts of
+degree-two cycles lie in the span of \(yx_0,yx_1\), and multiplication
+by any of the four forms cannot produce \(yx_1x_2x_3\) from them.
+This detects a nonzero \(d_2\). The total dimensions of
+\(E_1,E_2,H(C)\) are \(384,244,220\), respectively, as computed in
+Section~\ref{sec:computation}.
+\end{example}
+
+\subsection*{Nilpotent Lie algebras}
+For a finite-dimensional nilpotent Lie algebra \(\fg\) over a field of
+characteristic zero put
+\[
+ h=\dim_k H^*(\fg;k),\qquad r=\dim\fz(\fg),\qquad
+ \fh=\fg/\fz(\fg),\qquad b=\dim[\fh,\fh],\qquad a=\dim\fh-b .
+\]
+In a rational nilmanifold model \(r\) is the rational toral rank.
+The following results use a separate argument.
+
+\begin{theorem}\label{thm:three}
+If \(\fg\) has nilpotency class at most three, then \(h\ge2^r\)
+whenever \(a\le16\) or \(r\le120\). No grading is required.
+More generally, in class three the coefficient inequality
+\eqref{eq:criterion} suffices.
+\end{theorem}
+
+\begin{proposition}\label{prop:other}
+\leavevmode
+\begin{enumerate}
+\item For any positive integer \(k\), if \(\fg=\bigoplus_{j=1}^k\fg_j\)
+is positively graded with \(\fz(\fg)=\fg_k\), then \(h\ge2^r\).
+\item In class four let \(s\) be the number of generators adjoined in
+the construction of Section~\ref{sec:four}, with resulting weight
+multiplicities \(a,n,c,d\), where here \(a\) counts weight-one
+generators. Then \(h\ge2^r\) if \(a+2n+c+4d\ge4(r+s)\).
+\end{enumerate}
+\end{proposition}
+
+Part (i) is a special case of Deninger and Singhof's coefficient bound
+\cite[Proposition~3.2 and Remark~3.3]{DS}; we include a short
+primitive-root geometric-mean proof because the same method yields the
+class-four sufficient condition in (ii). In class three we refine the
+central-extension adjunction method of Cairns and Jessup
+\cite[Lemma~9]{CJ} by selective homogenization retaining the original
+center dimension; the main remaining obstruction is the cost of making
+the differential homogeneous. A related limitation of the coefficient
+method for three-layer gradings was found by Ames, Cagliero and Cruz
+\cite{ACC}.
+
+\section{A minimal free model with multiplication}\label{sec:model}
+
+We work over the four-variable ring \(S\) of Section~1. All shifts
+specify generator degrees,
+\[
+                 V[c]^j=V^{j-c},\qquad L_c=S[c].
+\]
+Thus a map raising degrees by \(q\) becomes a map of degree zero
+into the target shifted by \(-q\). We use shifts here on underlying
+graded modules. For differential modules the differential on a
+homogeneous map \(g\) of degree \(q\) is
+\(\partial g=d_{\mathrm{out}}g-(-1)^qg d_{\mathrm{in}}\), with the usual
+tensor differential on a tensor product. All tensor products of
+differential \(S\)-modules are over \(S\) unless otherwise indicated.
+
+\begin{lemma}\label{lem:min}
+There is a quasi-isomorphism of differential \(S\)-modules
+\begin{equation}\label{eq:min}
+ f:(F,\delta)\longrightarrow A,\qquad
+ F\cong S\otimes_k H(C),\qquad \delta F\subset\fm F ,
+\end{equation}
+where the middle isomorphism is graded and \(F\) has finite rank.
+The differential strictly lowers the degrees of basis elements in
+any homogeneous free basis, ignoring polynomial coefficients.
+\end{lemma}
+
+\begin{proof}
+The finite exterior filtration of \(C\) has finite-dimensional first
+page, so \(H(C)\) is finite-dimensional. To construct the model before
+minimization, take
+\[
+ R=S\otimes_k A\otimes_k\Lambda(e_1,\ldots,e_4),\qquad
+ D|_A=d_A,\qquad De_i=a_i-t_i,\qquad Dt_i=0.
+\]
+Evaluation at \(t_i=a_i,\ e_i=0\) is an \(S\)-linear quasi-isomorphism
+to \(A\). In the coordinates \(s_i=t_i-a_i\) this is the tensor
+product over \(k\) of \(A\) with four augmentations. In each factor
+\(e_i s_i^j\) maps under the differential to \(-s_i^{j+1}\)
+for \(j\ge0\), leaving just the constants.
+
+Modulo \(\fm\) the complex is \(C\). Choose a graded decomposition
+\(C=H'\oplus U\oplus d_CU\), with \(H'\) representing cohomology and
+\(U\) complementary to the cycles. Put \(\widetilde U=S\otimes_k U\).
+The projection of \(D|_{\widetilde U}\) to \(S\otimes_k d_CU\) is
+an isomorphism of degree one. Indeed after composition with
+\((1\otimes d_C|_U)^{-1}\) it is \(1+R_1\), where every term of
+\(R_1\) lowers the degree in \(C\) by two. One degree is lost by
+removing an \(e_i\), the other by inverting \(d_C|_U\).
+Nonnegativity makes the inverse geometric series finite on each
+element, even if \(C\) is infinite-dimensional.
+
+It follows by projection that \(B=\widetilde U\oplus D\widetilde U\)
+is a graded direct summand of \(R\), complementary to \(S\otimes_k H'\).
+It is contractible by inverting \(D:\widetilde U\to D\widetilde U\)
+and setting the contraction to zero on \(\widetilde U\).
+The quotient \(F=R/B\) has zero differential modulo \(\fm\).
+For a graded section \(s:F\to R\) of the quotient,
+\(\partial s\) takes values in \(B\) and is a cycle.
+If \(h_B\) is the contraction, then
+\(\partial(h_B\partial s)=\partial s\).
+Hence \(s-h_B\partial s\) is a chain section. Composing it with
+evaluation gives \(f\).
+
+Finally, if the coefficient of a basis vector of degree \(j\) in the
+differential of one of degree \(i\) is nonzero, it has degree
+\(i+1-j\ge2\), so \(j<i\).
+\end{proof}
+
+Filter \(F^{\otimes p}\) by the sum of the degrees of its basis
+vectors, with polynomial coefficients unrestricted. This is a finite
+filtration by differential submodules, split as graded modules, whose
+quotients are sums of lines with zero differential. Consequently both
+\(F^{\otimes p}\otimes_S-\) and \(\Hom_S(F^{\otimes p},-)\) preserve
+quasi-isomorphisms. This follows by induction on the filtration,
+applying the functors to an acyclic cone. Exterior degree gives the
+same tensor property for \(K\).
+
+\begin{lemma}\label{lem:product}
+There is a graded symmetric chain map
+\(\mu:F\otimes_S F\to F\), associative up to chain homotopy,
+which induces the product of \(H(A)\) via \(f\). Its reduction
+modulo \(\fm\) identifies with the product of \(H(C)\).
+\end{lemma}
+
+\begin{proof}
+Postcomposition with \(f\) induces an isomorphism on the cohomology
+of the Hom complexes out of \(F^{\otimes p}\). For \(p=2\) lift the
+class of \(m_A(f\otimes f)\), where \(m_A\) is multiplication in \(A\).
+Average a representative with its precomposition by the graded
+interchange \(u\otimes v\mapsto(-1)^{|u||v|}v\otimes u\).
+Commutativity in \(A\) leaves the lifted class unchanged, so
+\(f\mu\simeq m_A(f\otimes f)\). The two parenthesizations on three
+factors both become homotopic to the triple product of their images
+in \(A\). Injectivity for \(p=3\) gives the required homotopy in \(F\).
+
+For the assertion about reduction use
+\[
+ F/\fm F\ \xleftarrow{\ 1\otimes\varepsilon\ }\ F\otimes_S K
+             \ \xrightarrow{\ f\otimes1\ }\ A\otimes_S K=C ,
+\]
+where \(\varepsilon:K\to k\) is augmentation. The left arrow is a
+quasi-isomorphism by the filtration of \(F\), the right one by that
+of \(K\). Give the middle term the product obtained from \(\mu\) and
+multiplication in \(K\), with graded interchange of the middle factors.
+The left arrow preserves products and the right one does so up to
+homotopy, by tensoring the preceding homotopy with multiplication in
+\(K\). The differential on the left vanishes.
+\end{proof}
+
+For each homogeneous even \(x\in H(A)\) choose a cycle \(z\in F\)
+representing it via \(f\). The map \(L_x=\mu(z,-)\) commutes with
+\(\delta\), has degree \(|x|\), and induces multiplication by \(x\).
+We require no compatibility among these choices.
+
+\section{Bundles on punctured affine four-space}\label{sec:bundles}
+
+Put \(U_0=\Spec S\setminus\{\fm\}\). We work with graded bundles,
+given on the standard opens \(D(t_i)\) by finite locally free modules
+with compatible gradings. Write \(\HU^j(E)\) for the \Cech{} cohomology
+of this cover, retaining all internal degrees, and
+\(\Gamma E=\HU^0(E)\). A subscript on \(\HU^j(E)\) denotes internal
+degree. We also denote the restriction of \(L_c\) by \(L_c\), and call
+a finite sum of such lines \emph{split}. Duals \(E^*\) include maps of
+all degrees. Exterior powers and determinants of bundles are ordinary
+ones, even for bundles supported in odd internal degrees.
+
+\subsection*{Lines and sections}
+In the \Cech{} complex for \(S\) a Laurent monomial occurs on the
+intersection indexed by a nonempty set \(J\) precisely when \(J\)
+contains the set of its negative exponents. For a nonempty proper
+negative support, toggling a fixed index outside that support gives
+a contraction, with the incidence sign of the index. Empty support
+gives the cochains of a simplex, and full support contributes just
+the last term. Thus the only nonzero groups of a line are
+\[
+ \Gamma L_c=S[c],\qquad
+ \HU^3(L_c)=
+ \left(\bigoplus_{u_1,\ldots,u_4\ge1}
+ k\,t_1^{-u_1}t_2^{-u_2}t_3^{-u_3}t_4^{-u_4}\right)[c].
+\]
+The coefficient of \((t_1t_2t_3t_4)^{-1}\) defines the residue
+\(\operatorname{res}:\HU^3(L_0)_{-8}\to k\).
+
+We record the finiteness details needed below. Localizing the \Cech{}
+complex at \(t_i\) gives a cover with one member the whole of
+\(D(t_i)\). Inserting that member contracts the augmented complex.
+Thus sections localize back to the given sheaf, and higher groups
+vanish upon this localization. For a kernel between split bundles,
+sections are the kernel between the corresponding free modules, hence
+finite over the Noetherian ring \(S\). This finiteness passes to
+summands and to extensions with line quotient, since the image on
+sections in the latter case is a submodule of a free line.
+
+If \(\Gamma E\) is finite, then
+\(\Gamma(E^*)=\Hom_S(\Gamma E,S)\). Indeed a map of bundles gives
+a map on sections, and localization of the latter recovers the
+original map. Conversely a map of section modules gives compatible
+local maps and hence the asserted dual section. More generally the
+bundle associated on \(U_0\) to the dual of a finite graded module
+\(V\) has section module \(\Hom_S(V,S)\), by taking a finite
+presentation and using left exactness. Applying this twice to
+\(\bigwedge^{\rk E}\Gamma E\) proves finiteness for the determinant,
+since its restriction is already locally free of rank one.
+These operations cover all bundles used below.
+
+\begin{lemma}\label{lem:lines}
+Every graded line bundle on \(U_0\) with finite section module is
+isomorphic to some \(L_c\).
+\end{lemma}
+
+\begin{proof}
+Choose a nonzero homogeneous section and use it as a basis over the
+fraction field. Up to a shift the section module becomes a fractional
+ideal \(J\). It is the intersection of its height-one lattices
+\(J_{\mathfrak p}\) inside the fraction field. Indeed every height-one
+point lies in \(U_0\), and on each trivializing principal open a
+rational coefficient regular at all height-one points is regular
+there, by unique factorization in the localization of \(S\).
+The order of \(J_{\mathfrak p}\) is the minimum of the orders of a
+finite set of nonzero generators of \(J\), hence is zero except at
+finitely many primes. The product of the corresponding prime elements
+raised to these orders generates the intersection, again by unique
+factorization. Thus the section module is free of rank one without
+grading. Its quotient by \(\fm\) has dimension one. A homogeneous
+lift generates by graded Nakayama, and is free by torsion-freeness.
+\end{proof}
+
+\subsection*{Resolutions and local freeness}
+Every finite graded \(S\)-module \(V\) has a graded free resolution of
+length at most four. At each step lift a homogeneous basis modulo
+\(\fm\) of the current module of relations, starting with \(V\).
+Graded Nakayama applies since all these modules are bounded below.
+The resulting resolution is minimal, so tensoring with \(k\) gives
+its terms modulo \(\fm\) with zero differentials. On the other hand
+\(\Tor_i^S(V,k)=0\) for \(i>4\), by the Koszul resolution on the
+variables. Here one uses exterior degree as homological degree and
+retains the polynomial grading by giving the Koszul symbols internal
+degree two. The two computations agree by filtering the tensor
+product of the resolutions in either order. Hence there are no
+terms above four.
+
+In particular suppose a periodic sequence of finite graded free
+modules becomes exact on \(U_0\). Its kernels are finite before
+localization. At any point of \(U_0\), four successive short exact
+sequences identify \(\Ext^1\) of a kernel against any module with
+\(\Ext^5\) of a kernel four steps farther along. The latter vanishes
+by the localized resolution bound. The kernels are therefore locally
+projective, and the short exact sequences split locally, remaining
+exact on fibers.
+
+\begin{lemma}[Duality and splitting]\label{lem:horrocks}
+For a graded bundle \(E\) as above with finite section module,
+evaluation, cup product and residue give perfect pairings
+\begin{equation}\label{eq:cech}
+ \HU^j(E)_v\ \times\ \HU^{3-j}(E^*)_{-8-v}
+                 \longrightarrow k .
+\end{equation}
+They are natural for homogeneous maps with the corresponding degree
+shifts. If \(\HU^1(E)=\HU^2(E)=0\), then \(E\) is split.
+\end{lemma}
+
+\begin{proof}
+For a line the monomial with exponent vector \(\alpha\ge0\) pairs
+with the unique monomial of exponent vector
+\((-1,-1,-1,-1)-\alpha\). This proves duality for split bundles.
+Restrict a free resolution of \(\Gamma E\) to \(U_0\). Its successive
+short exact sequences of bundles are locally split, starting at the
+surjection onto \(E\), so dualizing preserves their exactness.
+
+For one such sequence \(0\to J\to P\to E\to0\), compare its long
+exact sequence with the vector-space dual of the long exact sequence
+for \(0\to E^*\to P^*\to J^*\to0\) in complementary degrees.
+All intersections are affine, so cochains lift in each internal
+degree. If \(\alpha,\beta\) are lifts to \(P,P^*\) of cocycles in
+\(E,J^*\) of \Cech{} degrees \(j,2-j\), respectively, the identity
+\[
+ d_{\mathrm{C}}(\alpha\smile\beta)
+   =d_{\mathrm{C}}\alpha\smile\beta+(-1)^j\alpha\smile d_{\mathrm{C}}\beta
+\]
+after evaluation and residue identifies the connecting maps as
+transposes up to sign. All other maps are transposes by evaluation.
+Exactness now gives duality for \(E\) from duality for \(J,P\).
+Starting at the last free term proves \eqref{eq:cech}, including
+finite dimension in each internal degree. The same evaluation identity
+gives naturality, by viewing a homogeneous map as a degree-zero map
+to a shift.
+
+For the splitting assertion, in the first sequence of the resolution
+\(\Gamma P\to\Gamma E\) is onto by construction. The long exact
+sequence gives \(\HU^1(J)=\HU^2(J)=0\). Induction on resolution
+length makes \(J\) split. Now \(\HU^1(E^*\otimes J)=0\) by
+\eqref{eq:cech} and the vanishing of \(\HU^2(E)\). Differences of
+local splittings form a degree-zero cocycle in this group. Local
+splittings on the standard opens can be taken homogeneous by taking
+the degree-zero component of a section of the surjection. Correcting
+them by a coboundary splits the sequence globally. Thus \(\Gamma E\)
+is graded projective. A surjection from a graded free module lifting
+a basis modulo \(\fm\) splits, and its kernel is zero by graded
+Nakayama. Localizing proves the claim.
+\end{proof}
+
+This is the form of the Horrocks splitting criterion \cite{Horrocks}
+needed here. The degree \(-8\) in \eqref{eq:cech} reflects the
+degree two of each coordinate.
+
+\section{The two kernels}\label{sec:kernels}
+
+Write \(F_i=\bigoplus_{j\equiv i\bmod 2}F^j\) and
+\(Z_i=\ker(\delta|_{F_i})\) for \(i=0,1\). Put
+\[
+             H_0=M=H^{\mathrm{even}}(A),\qquad
+             H_1=N=H^{\mathrm{odd}}(A).
+\]
+We retain the full integer grading on both modules. A power of \(\fm\)
+annihilates \(H(A)\) for degree reasons. Thus on \(U_0\) the periodic
+complex of the two free parts is exact. By Section~\ref{sec:bundles}
+its kernels are bundles, denoted by the same letters, and we have
+\begin{equation}\label{eq:periodic}
+ 0\longrightarrow Z_i\longrightarrow F_i
+       \xrightarrow{\ \delta\ } Z_{1-i}[-1]\longrightarrow0 .
+\end{equation}
+In particular, with \(a=\rk Z_0\) and \(b=\rk Z_1\),
+\[
+       \rk F_0=\rk F_1=m=a+b,\qquad \dim_k H(C)=2m .
+\]
+Taking sections recovers the original polynomial kernels, so the
+cokernel on sections in \eqref{eq:periodic} is \(H_{1-i}[-1]\).
+Since the two intermediate groups of \(F_i\) vanish, we get
+\(\HU^1(Z_i)=H_{1-i}[-1]\) and
+\(\HU^2(Z_i)=\HU^1(Z_{1-i})[-1]\). In degrees these read
+\begin{equation}\label{eq:groups}
+ \HU^1(Z_i)_j=H_{1-i}^{j+1},\qquad
+ \HU^2(Z_i)_j=H_i^{j+2}.
+\end{equation}
+These identifications commute with even chain maps, including those
+of nonzero degree, by naturality of the connecting maps.
+Since \(1\ne0\) in \(M\), neither kernel is split.
+
+Assume from now through Section~\ref{sec:ci} that the conclusion of
+Theorem~\ref{thm:main} fails. Thus \(m\le7\). We first locate two
+line summands without using any duality.
+
+\begin{lemma}\label{lem:extremes}
+Let \(D\) be the largest basis degree in \(F\) and
+\(i\equiv D\pmod 2\). A copy of \(L_0\) splits off \(Z_0\), and
+a copy of \(L_{D+1}\) splits off \(Z_{1-i}\). If these are summands
+of the same kernel they split off simultaneously.
+\end{lemma}
+
+\begin{proof}
+There are no negative basis degrees. Every vector of degree zero is
+a cycle by Lemma~\ref{lem:min}, and there are no boundaries in that
+degree. Extend the vector representing the unit to a basis in degree
+zero. Its coefficient projection splits the resulting line in \(Z_0\).
+
+Choose a basis vector \(w\) of degree \(D\). The coefficient projection
+\(\pi:F_i\to L_D\) kills boundaries because the differential strictly
+lowers basis degrees. On \(U_0\) it therefore kills \(Z_i\).
+Factoring \(\pi\) through \eqref{eq:periodic} and shifting gives
+a map \(p:Z_{1-i}\to L_{D+1}\). A section \(s\) sends the line
+generator to \(\delta w\), since \(\pi(w)\) is the generator of \(L_D\).
+If \(Z_{1-i}=Z_0\), denote the bottom inclusion and projection by
+\(j_0,p_0\). Then \(p j_0=0\), as \(\Gamma L_{D+1}\) vanishes
+in degree zero. Replacing \(s\) by \(s-j_0p_0s\) makes the two
+splittings simultaneous.
+\end{proof}
+
+Remove these lines and then split off lines from the remaining two
+bundles until neither admits one. Each remaining rank is at least
+two, by nonsplitting of the original kernels and Lemma~\ref{lem:lines}.
+Their sum is at most \(m-2\le5\). Thus for some \(i\)
+\[
+                  Z_i=T\oplus R,\qquad \rk T=2,\qquad R\ \text{split}.
+\]
+Write \(\det T=L_c\). All local homogeneous sections of \(T\) on
+the standard opens have parity \(i\), because the denominators have
+even degree. Hence \(c\) is even. The ordinary wedge pairing
+\(T\otimes T\to L_c\) identifies \(T\) with \(T^*[c]\).
+By \eqref{eq:cech} we have a perfect pairing of
+\(\HU^1(T)_v\) with \(\HU^2(T)_{c-8-v}\). The complement \(R\)
+contributes to neither group. The corresponding degrees in
+\eqref{eq:groups} add to \((v+1)+(c-8-v+2)=c-5\).
+Ordering the factors with the even one first gives a perfect pairing
+\begin{equation}\label{eq:det}
+       P:M^j\times N^{\ell-j}\longrightarrow k,\qquad \ell=c-5 .
+\end{equation}
+We set \(P\) equal to zero on all other degree pairs. It is
+\(S\)-balanced, since a polynomial can be moved between the two
+entries of the wedge product before taking the residue. The degree
+\(\ell\) is odd. Nonnegativity excludes classes above \(\ell\),
+and \(1\in M^0\) forces \(N^\ell\ne0\). Thus \(\ell\) is the highest
+degree of \(H(A)\).
+
+\section{From the determinant to the product}\label{sec:trace}
+
+The isomorphism between \(N\) and a shifted dual of \(M\) supplied
+by \eqref{eq:det} is initially \(S\)-linear. We need a duality that
+respects multiplication by all of \(M\). The rank of \(T\) lets us
+measure the failure of an operator to move across \(P\) by its trace.
+
+\begin{proposition}\label{prop:product}
+There is a functional \(\lambda:H(A)\to k\), supported in degree
+\(\ell\), for which \((u,v)\mapsto\lambda(uv)\) is perfect.
+\end{proposition}
+
+\begin{proof}
+For homogeneous \(x\in M\) use the operator \(L_x\) of
+Section~\ref{sec:model}. On the kernel \(Z_i\) containing \(T\) form
+the composite
+\[
+        u_x:T\hookrightarrow Z_i
+             \xrightarrow{\,L_x\,} Z_i\longrightarrow T ,
+\]
+using the inclusion and projection. Its maps on the two intermediate
+groups are multiplication by \(x\) under \eqref{eq:groups}, since
+projection and inclusion there are inverse isomorphisms.
+Its trace \(p_x\) is a global section of \(L_0\) of degree \(|x|\),
+thus an element of \(S^{|x|}\).
+
+For a two-by-two matrix the coefficient of \(t\) in
+\(\det(1+t u_x)\) is \(p_x\). Applying this to a pair of sections gives
+\[
+       (u_x v)\wedge w+v\wedge(u_x w)=p_x(v\wedge w).
+\]
+Apply the identity to the restrictions on each intersection entering
+the \Cech{} cup product. Taking residues yields
+\begin{equation}\label{eq:trace}
+             P(xm,n)+P(m,xn)=P(p_xm,n)
+             \qquad(m\in M,\ n\in N).
+\end{equation}
+Only even operators occur, so no interchange sign enters this formula.
+
+Set \(\lambda(n)=P(1,n)\) for \(n\in N\) and let \(\lambda\) vanish
+on \(M\). Perfection of \(P\) defines a unique graded linear map
+\(J:M\to M\) by
+\[
+                  P(Jx,n)=\lambda(xn)\qquad(n\in N).
+\]
+Equation~\eqref{eq:trace} with \(m=1\) gives \(Jx=p_x\cdot1-x\).
+In particular \(J\) acts by \(-1\) on \(M/(S\cdot1)\), regardless
+of the chosen lifts. For \(s\in S\) the balancing of \(P\) gives
+\(P(J(s\cdot1),n)=P(1,sn)=P(s\cdot1,n)\). Hence \(J\) is the
+identity on \(S\cdot1\), and is invertible. This proves perfection
+of \(\lambda(xn)\) on \(M\times N\). Since \(\ell\) is odd these
+are exactly the complementary parities for the full product pairing.
+\end{proof}
+
+\section{The odd kernel is a symplectic plane}\label{sec:plane}
+
+\subsection*{Duality on the fiber}
+On the first page of the exterior filtration take the functional
+given by \(\lambda\) on the coefficient of \(e_1e_2e_3e_4\). By
+Proposition~\ref{prop:product} and exterior duality this gives a
+perfect product pairing of total degree \(\ell+4\) and filtration
+degree four. We explain why later differentials preserve this conclusion.
+
+Each \(d_s\), \(s\ge1\), is a derivation raising total degree by one
+and lowering exterior degree by \(s\). No differential can enter
+exterior degree four. No differential can leave the corner of exterior
+degree four and coefficient degree \(\ell\), since its total degree
+is maximal. The functional on this corner thus kills boundaries.
+If the pairing on a page is perfect, the derivation rule gives
+\[
+       (d_s u,v)+(-1)^{|u|}(u,d_s v)=0 .
+\]
+Boundaries annihilate cycles. By rank-nullity on the whole page,
+the dimension of the boundaries equals the codimension of the cycles.
+Thus the annihilator of the cycles is exactly the space of boundaries.
+Passing to cohomology preserves perfection, including the complementary
+filtration degrees. This proves the assertion on \(E_\infty\).
+
+The entire top degree of \(H(C)\) is its filtration-four quotient,
+so the functional there is canonical once \(\lambda\) and the exterior
+order are fixed. For a nonzero homogeneous class of least filtration
+\(p\), choose on the last page a partner of filtration \(4-p\) pairing
+nontrivially with its image. Any lift of the partner pairs nontrivially
+with the original class, by multiplicativity of the associated graded
+algebra. We have proved fiber duality and
+\begin{equation}\label{eq:top}
+                 D=\max\{j:H^j(C)\ne0\}=\ell+4\quad\text{is odd}.
+\end{equation}
+By Lemma~\ref{lem:extremes} both distinguished lines split off \(Z_0\).
+Its remaining part still has nonzero intermediate cohomology, so
+\(a\ge4\).
+
+\subsection*{A form on the image of the differential}
+Use Lemma~\ref{lem:product} to regard the top functional as a
+functional on \((F/\fm F)^D\). Define \(\tau:F\to L_D\) on the
+basis vectors of degree \(D\) by these values times the line generator,
+and set it to zero on all lower basis vectors. Strict lowering of
+basis degrees gives \(\tau\delta=0\). The graded symmetric form
+\[
+                 \langle u,v\rangle=\tau\mu(u,v)
+\]
+is perfect over \(S\). Indeed the degree-zero map
+\(F\to\Hom_S(F,L_D)\) it defines is an isomorphism modulo \(\fm\)
+by fiber duality, hence surjective by graded Nakayama and bijective
+by equality of free ranks. It pairs opposite parities since \(D\)
+is odd, and satisfies
+\begin{equation}\label{eq:ibp}
+      \langle\delta u,v\rangle+(-1)^{|u|}\langle u,\delta v\rangle=0 .
+\end{equation}
+
+On \(U_0\) define a degree-zero \(L_{D+1}\)-valued form on \(Z_1\)
+by the rule
+\[
+       \omega(\delta u,\delta v)=\langle u,\delta v\rangle,
+                           \qquad u,v\in F_0 .
+\]
+Here a value in \(L_D\) on the right is read in \(L_D[1]\), because
+the first argument on the left has gained one degree. Local lifts
+exist by \eqref{eq:periodic}. Equation~\eqref{eq:ibp} shows that
+changing \(u\) by a cycle leaves the value unchanged, and gives
+\(\langle u,\delta v\rangle=-\langle v,\delta u\rangle\).
+On each fiber the radical of this form on \(F_0\) consists of the
+\(u\) for which \(\langle\delta u,v\rangle=0\) for all \(v\in F_0\).
+It is precisely \(Z_0\), by perfection between the parities and
+local splitting of \eqref{eq:periodic}. Thus \(\omega\) is
+nondegenerate on \(Z_1\). In particular \(b\) is even. As \(Z_1\)
+does not split and \(a+b\le7\), we obtain
+\begin{equation}\label{eq:plane}
+                    2\le b\le7-4=3,\qquad b=2 .
+\end{equation}
+
+\subsection*{Self-adjoint multiplication}
+For a homogeneous \(x\in M\), let \(L_x^\dagger\) be defined by
+\(\langle L_xu,v\rangle=\langle u,L_x^\dagger v\rangle\).
+It has the same even degree as \(L_x\). Moving \(\delta\) across
+the form by \eqref{eq:ibp} shows that \(L_x^\dagger\) commutes with
+\(\delta\). We claim that \(L_x^\dagger\simeq L_x\).
+
+Indeed the bilinear maps
+\[
+        (u,v)\longmapsto\tau\mu(\mu(z,u),v),\qquad
+        (u,v)\longmapsto\tau\mu(u,\mu(z,v))
+\]
+are homotopic. Use symmetry on \(z,u\) and then the associativity
+homotopy of Lemma~\ref{lem:product}, inserting the fixed even cycle
+\(z\). Write a homotopy of their difference as
+\(G(u,v)=\langle Hu,v\rangle\), possible by perfection. Both \(G\)
+and \(H\) have odd degree \(|x|-1\). Graded symmetry and
+\eqref{eq:ibp} give
+\[
+ \begin{aligned}
+ \langle(L_x-L_x^\dagger)u,v\rangle
+    &=G(\delta u,v)+(-1)^{|u|}G(u,\delta v)\\
+    &=\langle(H\delta+\delta H)u,v\rangle .
+ \end{aligned}
+\]
+This proves the claim. In particular
+\(B_x=(L_x+L_x^\dagger)/2\) still acts by \(x\) on cohomology.
+It is self-adjoint on \(Z_1\) for \(\omega\), since
+\(\langle B_xu,\delta v\rangle=\langle u,\delta B_xv\rangle\).
+
+Locally trivialize the value line of \(\omega\) and choose a basis
+of the plane. The form has matrix a unit times
+\(\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\).
+The equation \(B^{\mathsf t}\omega=\omega B\) forces both
+off-diagonal entries to vanish and the diagonal entries to agree,
+as \(2\) is invertible. The scalar is therefore the global section
+\(q_x=\tr(B_x|_{Z_1})/2\in S^{|x|}\). By \eqref{eq:groups},
+\(B_x\) acts on \(\HU^1(Z_1)=M[-1]\) both by \(q_x\) and by \(x\).
+Evaluation on the class of the unit gives \(x=q_x\cdot1\). We conclude
+\begin{equation}\label{eq:cyclic}
+                 M=S\cdot1\cong S/I,\qquad
+                 I=\ker(S\longrightarrow M),
+\end{equation}
+where \(I\) is homogeneous, proper and of finite colength.
+
+\section{Four equations and the fiber dimension}\label{sec:ci}
+
+We now know that the intermediate group \(\HU^1(Z_1)\) is cyclic.
+The plane structure makes the corresponding group of its dual cyclic
+as well. Killing these two groups in succession will give the number
+of equations defining \(M\).
+
+\begin{lemma}\label{lem:four}
+The ideal \(I\) of \eqref{eq:cyclic} is generated by a homogeneous
+regular sequence \(f_1,f_2,f_3,f_4\) of positive even degrees.
+\end{lemma}
+
+\begin{proof}
+Put \(T=Z_1\). The determinant identifies \(T^*\) with a shift of
+\(T\). Thus both \(\HU^1(T)\) and \(\HU^1(T^*)\) are cyclic with
+annihilator \(I\). Choose a generator \(\eta\in\HU^1(T)_h\)
+corresponding to \(1\in M\), so \(h=-1\). A cocycle for \(\eta\)
+is a degree-zero cocycle with values in \(\Hom(L_h,T)\).
+Use its entries as the upper right blocks of the transition maps on
+local sums \(T\oplus L_h\), with identity diagonal in the given
+bundles. The cocycle condition gives an extension
+\[
+                      0\longrightarrow T\longrightarrow P
+                        \longrightarrow L_h\longrightarrow0 .
+\]
+Choosing the sign of the cocycle so that the connecting map sends the
+line generator to \(\eta\), we get
+\[
+             \HU^1(P)=0,\qquad
+             \im(\Gamma P\to S[h])=I[h].
+\]
+Dualizing the sequence gives
+\(\HU^1(P^*)\cong\HU^1(T^*)\) by the two line vanishings.
+Also \(\HU^2(P^*)=0\) by \eqref{eq:cech}. A generator of
+\(\HU^1(P^*)\) in degree \(h'\) now gives a second extension
+\[
+                     0\longrightarrow P^*\longrightarrow Q
+                        \longrightarrow L_{h'}\longrightarrow0 .
+\]
+Surjectivity of the connecting map gives \(\HU^1(Q)=0\), and
+the end terms have vanishing second cohomology. Lemma~\ref{lem:horrocks}
+splits \(Q\), of rank four. The dual map \(Q^*\to P\) is onto on
+sections since \(\HU^1(L_{-h'})=0\). Hence the four homogeneous
+entries of \(\Gamma Q^*\to\Gamma P\to S[h]\) generate \(I\)
+after removing the shift.
+
+We give the exactness argument for these entries before assuming
+that any is nonzero. Write \(K_\bullet(f)\) for their homological
+Koszul complex. Exterior multiplication by the \(i\)-th symbol is a
+homotopy for multiplication by \(f_i\). Thus every homology module is
+finite over \(S/I\) and vanishes after any \(t_j\) is inverted.
+Apply the augmented \Cech{} complex
+\[
+          S\longrightarrow\bigoplus_i S_{t_i}
+            \longrightarrow\bigoplus_{i<j}S_{t_it_j}
+            \longrightarrow\bigoplus_{i<j<l}S_{t_it_jt_l}
+            \longrightarrow S_{t_1t_2t_3t_4}
+\]
+to the free terms, placing \(S\) in degree zero and using total
+degree \(p-q\) for \Cech{} degree \(p\) and Koszul degree \(q\).
+Koszul homology first leaves only column \(p=0\), giving
+\(H_q(K_\bullet(f))\) in total degree \(-q\). In the other order
+only \(p=4\) survives by the Laurent monomial calculation, so every
+surviving total degree is nonnegative. Both filtrations are finite.
+Consequently \(H_q(K_\bullet(f))=0\) for \(q>0\).
+
+A zero entry would split off a zero-differential exterior factor,
+giving a copy of \(S/I\ne0\) in degree one. The entries are therefore
+nonzero, and properness and grading give positive even degrees.
+To see regularity directly, remove the last entry. The long exact
+sequence for adjoining it shows that multiplication by it is
+surjective on the positive homology of the shorter complex, which
+therefore vanishes by graded Nakayama. The same sequence gives
+injectivity on its degree-zero homology. Repeating proves regularity.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+The Koszul resolution of \(M\) just constructed is minimal, so
+\(\dim_k\Tor_4^S(M,k)=1\). Computing the same group with the
+resolution on \(t_1,\ldots,t_4\) gives, up to the internal shift,
+\(\soc M=\{m\in M:\fm m=0\}\), the kernel of its top differential.
+By Proposition~\ref{prop:product}, \(N\) is the graded vector-space
+dual of \(M\) shifted by \(\ell\), as an \(M\)-module. Indeed the
+functional corresponding to \(n\) sends \(m\) to \(\lambda(mn)\).
+The annihilator of \(\fm N\) under this pairing is precisely \(\soc M\).
+Thus \(\dim_k N/\fm N=1\). A homogeneous lift \(y\) of a basis
+generates \(N\), and \(m\mapsto my\) induces
+\[
+                       M[|y|]\ \xrightarrow{\ \sim\ }\ N
+\]
+because the dimensions agree. The degree of \(y\) is odd, so \(y^2=0\).
+
+Choose \(b_i\in A^{|f_i|-1}\) with
+\(d_A b_i=f_i(a_1,\ldots,a_4)\), possible by the definition of \(I\),
+and a cycle \(\widetilde y\) representing \(y\). They define an
+\(S\)-CDGA map
+\[
+ \begin{aligned}
+ B&=(S\otimes_k\Lambda(w_1,w_2,w_3,w_4,v),\,d)
+                      \longrightarrow A,\\
+ dw_i&=f_i,\quad dv=0,\qquad w_i\longmapsto b_i,\quad
+                         v\longmapsto\widetilde y ,
+ \end{aligned}
+\]
+where \(|w_i|=|f_i|-1\) and \(|v|=|y|\). All five generators are
+odd. Koszul exactness gives \(H(B)=M\otimes_k\Lambda(v)\).
+The map identifies the even part with \(M\) and the odd part with
+\(My=N\), hence is a quasi-isomorphism.
+
+Tensor with \(K\), using its exterior filtration. Filtering \(B\)
+by the number of \(w_i\)'s likewise shows that
+\(B\otimes_S K\to B/\fm B\) is a quasi-isomorphism. Every \(f_i\)
+vanishes on reduction. We have obtained
+\[
+       \dim_k H(C)=\dim_k H(B/\fm B)=2^5=32,
+\]
+contradicting \(2m\le14\). Finally \(A=k\) gives the exterior algebra
+on four generators with zero differential, proving sharpness.
+\end{proof}
+
+\section{Nilpotent Lie algebras}\label{sec:lie}
+
+In this section the ground field is denoted by \(\mathbb F\), so that
+\(k\) may denote a weight. We use the alternating Chevalley--Eilenberg
+algebra \((\Lambda\fg^*,d)\), with generators of cochain degree one
+and \(d\xi(u,v)=-\xi([u,v])\). We write \(h(B)=\dim_{\mathbb F}H(B)\)
+for any finite complex \(B\), and use \(h,r,\fh,a,b\) as in Section~1.
+
+\subsection{Rational rank and the center}
+For a rational nilmanifold model the rational toral rank is the largest
+number of degree-two polynomial parameters in a relative model with
+finite cohomology reducing to \((\Lambda\fg^*,d)\)
+\cite{Hal,FOT}. We verify that this number is \(r\).
+
+In such an extension with parameters \(t_1,\ldots,t_q\), degree forces
+\[
+              D\xi=d\xi+\sum_{j=1}^q \xi(v_j)t_j
+                   \qquad(\xi\in\fg^*)
+\]
+for vectors \(v_j\in\fg\). The coefficient of \(t_j\) in \(D^2\xi\)
+is \(\iota_{v_j}d\xi\). Hence each \(v_j\) is central. Sending the
+exterior generators to zero and reducing the polynomial ring modulo
+the linear forms \(\sum_j\xi(v_j)t_j\) gives a chain map onto that
+quotient with zero differential. It is onto on cohomology because
+every polynomial is closed. Finiteness forces the forms to span the
+parameter space, so the \(v_j\) are independent and \(q\le r\).
+
+Conversely, choose a central basis \(v_1,\ldots,v_r\) and dual
+coordinates \(z_i\) extended from the center. Every original
+differential lies in \(\Lambda^2\fh^*\), since it vanishes upon
+contraction with the center. Keep \(d\) on \(\fh^*\) and set
+\(Dz_i=dz_i+t_i\). The forms \(dz_i\) are closed in
+\(\Lambda\fh^*\). The change of variables \(t'_i=t_i+dz_i\)
+splits off \(r\) Koszul pairs \(Dz_i=t'_i\), leaving the finite
+complex \(\Lambda\fh^*\). This proves the reverse inequality.
+
+\subsection{Weighted Euler characteristics}
+Give the generators positive integer weights preserved by \(d\),
+and let \(n_j\) count those of weight \(j\). The coefficient of
+\(t^m\) in \(P(t)=\prod_j(1-t^j)^{n_j}\) is the Euler characteristic
+of the weight-\(m\) complex, by expansion in exterior monomials.
+Taking absolute values gives the Deninger--Singhof estimate
+\cite[Corollary~2.4]{DS}
+\begin{equation}\label{eq:euler}
+              h\ \ge\ \|P\|_1
+              :=\sum_m|[t^m]P(t)|\ \ge\ |P(z)|
+                         \qquad (z\in\mathbb C,\ |z|=1).
+\end{equation}
+Only the integer polynomial is evaluated over \(\mathbb C\).
+The Euler argument itself works over any field.
+
+In class at most two take \(W=\fh^*\) of weight one and a complement
+\(U\) of weight two, so \(dW=0\), \(dU\subset\Lambda^2 W\).
+Evaluation at \(i\) gives \(h\ge2^{\dim U+\dim W/2}\), with
+\(\dim U=r\). This is the classical two-step bound
+\cite{DS,CJ}. It allows a kernel in \(d|_U\), in particular
+abelian direct factors.
+
+\begin{proof}[Proof of Proposition~\ref{prop:other}(i)]
+Deninger and Singhof \cite[Proposition~3.2]{DS} give the stronger
+estimate \(\|P\|_1\ge 2^{\max_{j>k/2}n_j}\) for weights at most
+\(k\). For the top weight alone, take the geometric mean in
+\eqref{eq:euler} over the primitive \(2k\)-th roots \(z\). Each has
+\(1-z^k=2\). For \(1\le j<k\), the product of the \(1-z^j\) is a
+nonzero integer, being the resultant of the cyclotomic polynomial
+\(\Phi_{2k}(t)\) and \(1-t^j\). Its absolute value is at least one.
+Thus the geometric mean gives \(h\ge2^{n_k}=2^r\).
+\end{proof}
+
+\subsection{Homogenization in class three}\label{sec:homogenize}
+Mixed weights can lower cohomology. For example, to the algebra of
+Example~\ref{ex:nonformal} adjoin \(z\) of degree one with
+\(dz=x_0y+x_2x_3\). The total dimension is \(28\), whereas keeping
+only \(x_0y\) gives \(32\). We will separate the weights by adjoining
+generators while retaining the original complex as a subalgebra.
+
+For a closed two-form \(f\in B\), let \(B'=B\otimes\Lambda(u)\)
+with \(|u|=1\) and \(du=f\). The quotient by the subcomplex \(B\)
+is a degree shift of \(B\), and the connecting homomorphism sends
+the class of \(bu\) to \((-1)^{|b|}[bf]\) for closed \(b\).
+The kernel and cokernel of multiplication by \([f]\) give
+\[
+          h(B')=2\bigl(h(B)-\rk([f]\cdot-)\bigr)\le2h(B).
+\]
+Thus a lower bound for an enlargement by \(s\) such generators gives
+a lower bound for the original complex upon division by \(2^s\), as in
+the fixed-quotient extension estimate of Cairns and Jessup
+\cite[Lemma~9]{CJ}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:three}]
+We may suppose the class is three. Define
+\[
+ B=\min\!\left\{\binom a2,b+r\right\},\qquad
+ C_3=\min\!\left\{r,ab,2b+\binom b2\right\}.
+\]
+We first show that a sufficient condition is
+\begin{equation}\label{eq:criterion}
+       \big\|(1-t)^a(1-t^2)^B(1-t^3)^{C_3}\big\|_1
+                       \ \ge\ 2^{B-b+C_3}.
+\end{equation}
+The two-step algebra \(\fh\) has dual \(X\oplus Y\), where \(X\)
+annihilates \([\fh,\fh]\) and \(Y\) is a complement. Thus
+\(\dim X=a,\ \dim Y=b,\ dX=0\) and
+\(d:Y\hookrightarrow\Lambda^2 X\). Choose central dual generators
+\(Z\) complementary to \(\fh^*\) in \(\fg^*\). Each \(dz\) for
+\(z\in Z\) is a closed two-form on \(\fh\) and has the form
+\[
+               dz=\alpha_z+\beta_z,\qquad
+               \alpha_z\in\Lambda^2 X,\quad \beta_z\in X\wedge Y .
+\]
+Indeed \(d\) on \(\Lambda^2 Y\) has component
+\(y_i y_j\mapsto dy_i\otimes y_j-dy_j\otimes y_i\)
+in \(\Lambda^2 X\otimes Y\). This component is injective by
+independence of the \(dy_i\), and the other terms cannot contribute
+to it. Both \(\alpha_z\) and \(\beta_z\) are separately closed.
+
+Choose a basis of the kernel of \(Z\to\Lambda^2\fh^*/dY\),
+\(z\mapsto dz\bmod dY\), and subtract suitable elements of \(Y\)
+from those generators to make them closed. No generator of \(Z\)
+occurs in a differential, so these give exterior factors. Remove
+them, leaving \(r'\) generators with independent images modulo \(dY\).
+The removed factors multiply cohomology by \(2^{r-r'}\), reducing
+the target to \(2^{r'}\).
+
+Let \(c\) be the rank of the projection to the \(\beta\)-parts.
+Choose \(r'-c\) generators with pure \(\alpha\)-parts and \(c\)
+with independent \(\beta\)-parts. Modulo \(dY\) and the pure
+\(\alpha\)'s, let \(s\) be the dimension spanned by the remaining
+\(\alpha\)'s. Adjoin \(s\) generators with differentials representing
+a basis of this span in \(\Lambda^2 X\). By subtracting combinations
+of the new generators, \(Y\), and the pure generators from the mixed
+ones, we leave only their \(\beta\)-parts. The enlarged differential
+is homogeneous in weights \(1,2,3\) with multiplicities
+\[
+                    a,\qquad n=b+r'-c+s,\qquad c .
+\]
+The \(n\) quadratic forms are independent in \(\Lambda^2 X\), and
+\(s\le c\), so \(n\le B\). The required exponent upstairs is
+\(r'+s=n-b+c\).
+
+To bound \(c\), identify the space of closed mixed forms with the
+kernel of
+\[
+       X\otimes dY\longrightarrow\Lambda^3 X,\qquad
+                       x\otimes f\longmapsto x\wedge f .
+\]
+Order squarefree monomials lexicographically by their exponent
+vectors. An echelon basis of \(dY\) has \(b\) distinct leading
+pairs. Each belongs to \(a-2\) triples, and two distinct pairs occur
+together in at most one triple. The union therefore contains at
+least \(b(a-2)-\binom b2\) triples. For each triple choose a leading
+pair it contains and wedge the corresponding form by the missing
+variable. The leading pair survives and all other surviving terms
+remain lower, since adding the same exponent vector preserves
+lexicographic order. We have produced distinct leading triples, so
+the rank is at least the stated union bound. Subtracting from \(ab\)
+gives nullity at most \(2b+\binom b2\). Together with \(c\le r'\)
+and \(c\le ab\), this yields \(c\le C_3\).
+
+Multiplication by \(1-t^j\) at most doubles the coefficient norm.
+Hence \eqref{eq:criterion} implies the corresponding inequality with
+\(n,c\) in place of \(B,C_3\), by dividing by
+\(2^{B-n+C_3-c}\). Equation~\eqref{eq:euler}, the adjunction estimate
+and restoration of the closed factors now give
+\(h\ge2^{r-r'}2^{-s}2^{n-b+c}=2^r\).
+
+\smallskip
+\noindent\emph{The finite inequalities.}
+Write \(P_{a,n,c}=(1-t)^a(1-t^2)^n(1-t^3)^c\), now using \(n,c\)
+for upper bounds to be tested. The preceding monotonicity reduces
+the two assertions to the following lists.
+\begin{enumerate}
+\item For \(2\le a\le16\) take \(1\le b\le\binom a2\),
+\(n=\binom a2\), and \(c=\min\{ab,2b+\binom b2\}\). This removes
+the dependence on \(r\) and gives \(680\) tuples.
+\item For \(r\le120\) substitute \(120\) for \(r\) in \(B,C_3\)
+to obtain \(n,c\). At \(z=i\), \eqref{eq:euler} suffices whenever
+\(a+2b\ge c\), since \(|P_{a,n,c}(i)|=2^{(a+c)/2+n}\).
+Thus it suffices to take \(2\le a<120\) and
+\(1\le b\le\min\{60,\binom a2\}\), giving \(6{,}700\) tuples.
+\end{enumerate}
+Here \(b\ge1\) and \(a\ge2\) follow from the class-three assumption.
+For \(|z|=1\) and \(\Re z=p/q\), \(q>0\), square the inequality
+\(|P_{a,n,c}(z)|\ge2^{n-b+c}\). Using
+\(\Re(z^3)=4(p/q)^3-3p/q\) and canceling \(4^n\) gives
+\begin{equation}\label{eq:integer}
+ \begin{aligned}
+   &(2q-2p)^a(q^2-p^2)^n(2q^3-8p^3+6pq^2)^c\,4^b\\
+   &\hspace{35mm}\ge q^{a+2n+3c}\,4^c .
+ \end{aligned}
+\end{equation}
+Use in order the real parts
+\[
+ 0,\quad \tfrac12,\quad \tfrac13,\quad \tfrac25,\quad \tfrac37,\quad
+ \tfrac49,\quad \tfrac14,\quad \tfrac5{11},\quad \tfrac6{13},\quad
+ \tfrac15,\quad \tfrac27,\quad \tfrac3{10}.
+\]
+The first two tests simplify to \(a+2b\ge c\) and
+\(3^n\ge4^{n-b}\). Only three tuples fail all twelve tests, each
+in the second list. The table gives \(e=n-b+c\) and the integer
+\(R=\lfloor 10^4\|P_{a,n,c}\|_1/2^e\rfloor\).
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+\(a\)&\(b\)&\(n\)&\(c\)&\(e\)&\(R\)\\
+\midrule
+17&13&133&104&224&11429\\
+17&14&134&119&239&10161\\
+18&14&134&119&239&11655\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, start with \(v_0=1\), all other entries zero.
+For each of \((j,m)=(1,a),(2,n),(3,c)\), perform \(m\) simultaneous
+updates \(v'_i=v_i-v_{i-j}\), allowing the upper index to grow by
+\(j\) at every update and reading missing entries as zero. The final
+sum \(\sum_i|v_i|\) gives the norm. In all three rows \(R\ge10^4\).
+These integer comparisons, implemented in the accompanying script,
+complete the proof.
+\end{proof}
+
+\begin{remark}[A limitation of the coefficient test]
+For \((a,b,r)=(17,14,121)\) the upper multiplicities are
+\((17,135,119)\). The same recurrence gives
+\[
+     \left\lfloor\frac{10^4\|P_{17,135,119}\|_1}{2^{240}}\right\rfloor
+                       =9467 .
+\]
+Even the full coefficient norm falls short of the required \(2^{240}\).
+
+These multiplicities can occur. Take closed \(x_0,\ldots,x_{16}\)
+and \(dy_i=x_0x_i\) for \(1\le i\le14\). The closed mixed forms
+\[
+       x_0y_i,\qquad x_i y_i\quad(1\le i\le14),\qquad
+       x_i y_j+x_j y_i\quad(1\le i<j\le14)
+\]
+are independent by their monomial supports. They exhaust the kernel
+by the bound \(2b+\binom b2=119\). Of the \(\binom{17}2-14=122\) pairs of \(x\)'s outside the fourteen
+\(dy_i\), choose \(121\), including \(x_{15}x_{16}\).
+Use that pair and one other as pure central differentials. To each
+remaining pair add a different one of the \(119\) mixed forms, and
+use these sums as the remaining central differentials.
+
+The resulting triangular differential squares to zero. Contraction
+with all \(dy_i\) forces the coordinates of a central vector dual to
+\(x_0,\ldots,x_{14}\) to vanish, and \(x_{15}x_{16}\) kills the last
+two \(x\)-coordinates. The forms containing \(x_0y_i\) then kill all
+\(y\)-coordinates. Thus the center has dimension \(121\), and the
+quotient has the indicated two-step differential. All \(119\) mixed
+generators require independent quadratic parts in this splitting,
+so \(s=119\) and \(r+s=240\). This is a failure of the estimate for
+this construction. The actual cohomology dimension and the effect of
+other splittings are left open. In a distinct graded example, Ames, Cagliero and Cruz
+\cite[Propositions~3.8--3.9]{ACC} constructed a family indexed by
+\(n\ge17\) for which the coefficient length \(L(p)\) of every
+three-layer grading falls below the center bound; at \(n=17\) their
+algebra has \((a,b,r)=(22,1,189)\) and dimension \(212\), so
+\(b=1\) and the \(z=i\) test in Theorem~\ref{thm:three} passes
+throughout their family.
+\end{remark}
+
+\subsection{A sufficient condition in class four}\label{sec:four}
+
+\begin{proof}[Proof of Proposition~\ref{prop:other}(ii)]
+Split the lower central series
+\(\gamma_1=\fg,\ \gamma_{j+1}=[\fg,\gamma_j]\) as vector spaces,
+and denote the dual layers by \(X,Y,Z,T\), in that order. Assign
+them weights one through four. The inclusion
+\([\gamma_i,\gamma_j]\subset\gamma_{i+j}\), which follows by
+induction from Jacobi, gives \(dX=0\) and
+\[
+ \begin{aligned}
+ dY&\subset\Lambda^2 X,\\
+ dZ&\subset X\wedge Y+\Lambda^2 X,\\
+ dT&\subset X\wedge Z+\Lambda^2 Y+X\wedge Y+\Lambda^2 X .
+ \end{aligned}
+\]
+Adjoin weight-two generators whose differentials form a basis of the
+span of the weight-two parts of \(dZ\). These parts are closed.
+Subtract appropriate linear combinations of the new generators from
+\(Z\) to leave only the weight-three parts. In the new coordinates
+the differential below \(T\) preserves weight. Rewrite \(dT\) in
+these coordinates. Its weight-two, weight-three and weight-four
+parts are separately closed because their differentials have distinct
+weights and their sum is zero. Adjoin generators for bases of the
+spans of the weight-two and weight-three parts separately, with
+matching weights, and subtract their combinations from \(T\). The
+result is homogeneous, allowing zero differentials.
+
+Let \(s\) count all adjunctions and \((a,n,c,d)\) the resulting
+weight multiplicities, with \(a=\dim X\) local to this calculation.
+Over the primitive eighth roots the geometric means of \(|1-z^j|\)
+for \(j=1,2,3,4\) are \(2^{1/4},2^{1/2},2^{1/4},2\), respectively.
+Indeed cubing permutes these roots, \(\Phi_8(1)=2\), and their
+squares are \(i\) or \(-i\). The enlarged cohomology thus has
+dimension at least \(2^{(a+2n+c+4d)/4}\) and at most \(2^s h\).
+Consequently
+\begin{equation}\label{eq:four}
+                      a+2n+c+4d\ \ge\ 4(r+s)
+\end{equation}
+implies \(h\ge2^r\), with \(r\) the original center dimension.
+\end{proof}
+
+Condition~\eqref{eq:four} is only sufficient. Neither this argument
+nor the class-three estimate controls the cost of adjunctions for
+all nilpotent Lie algebras of the respective classes.
+
+\section{Computational verification}\label{sec:computation}
+
+The proof of Theorem~\ref{thm:main} in Sections~2--7 is purely
+mathematical and has not been formalized in a proof assistant.
+The finite enumeration in Theorem~\ref{thm:three} uses exact integer
+comparisons. The accompanying \nolinkurl{verify_toral_rank_four.py}
+performs these comparisons for the \(680\) and \(6{,}700\) tuples,
+checks the list of exceptions to \eqref{eq:integer}, computes their
+three coefficient norms, and tests the strict inequality in the
+example with center dimension \(121\). It uses only the Python
+standard library, with integers, exact fractions and prime-field
+arithmetic. It uses no floating point or file input or output.
+
+For Example~\ref{ex:nonformal} write \(d=d_0+d_1\), separating the
+base differential from the four characteristic forms. The rank
+induced by \(d_1\) on \(H(d_0)\) is
+\[
+         \rk\begin{pmatrix}d_0&0\\d_1&d_0\end{pmatrix}
+                    -2\rk d_0 .
+\]
+Indeed projection of the block image to the first component has
+image \(\im d_0\) and kernel identified with
+\(\im d_0+d_1(\ker d_0)\). Dividing this kernel by \(\im d_0\)
+gives the induced image. On the \(512\)-dimensional exterior algebra,
+the ranks of \(d_0\), the induced differential, and \(d\) are
+\(64,70,146\), respectively. This gives the totals
+\(384,244,220\) independently for the first page, the second page
+and the abutment. Three mixed choices of characteristic forms give
+\(384,132,132\) each.
+
+The Lie algebra calculations use ordered exterior monomials and
+sparse elimination. For triangular differentials the differential
+into the top exterior power vanishes, so the volume pairing identifies
+complementary differentials as transposes up to sign. The script uses
+this identity in larger examples. It checks \(660\) strand ranks
+over \(\mathbb F_{1009}\) for \(55\) two-step parameter pairs and
+computes full Betti numbers for \(36\) binary samples. The free
+two-step algebras on four and five generators have rational totals
+\(420\) and \(9{,}800\). Mixed terms change the rational totals in
+the three- and four-step examples from \(32\) to \(28\) and from
+\(48\) to \(40\), respectively. For the latter pair one starts with
+\(dy=x_0x_1,\ dz=x_0y\) on the four closed \(x_i\) and uses
+\(dw=x_0z\) or \(dw=x_0z+x_2x_3\). Of \(24\) further perturbations,
+\(16\) use rational cohomology and eight use \(\mathbb F_2\).
+Reduction modulo a prime can lower matrix rank, so these modular
+totals give no lower bound on rational cohomology by themselves.
+
+Additional finite checks cover all \(16\) negative supports in the
+\Cech{} calculation, sample complementary monomials and degree shifts,
+the small rank possibilities, the trace and symplectic identities on
+\(625\) matrices, and \(81\) monomial complete intersections.
+Each of \(53\) named negative controls requires a prescribed exception
+type and message. These calculations test particular instances of the
+identities used in the proof.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt}
+
+\bibitem{APbounds}
+C.~Allday and V.~Puppe,
+\doi{10.1007/BFb0072811}{Bounds on the torus rank},
+in \emph{Transformation Groups, Pozna\'n 1985},
+Lecture Notes in Math. \textbf{1217}, Springer, Berlin, 1986, 1--10.
+
+\bibitem{AP}
+C.~Allday and V.~Puppe,
+\doi{10.1017/CBO9780511526275}{\emph{Cohomological Methods in Transformation Groups}},
+Cambridge Stud. Adv. Math. \textbf{32}, Cambridge Univ. Press, Cambridge, 1993.
+
+\bibitem{Amann12}
+M.~Amann,
+A note on the toral rank conjecture,
+\doi{10.48550/arXiv.1204.6276}{arXiv:1204.6276} (2012).
+
+\bibitem{Amann}
+M.~Amann,
+Counter-examples to a generalised toral rank conjecture,
+\doi{10.48550/arXiv.2011.13411}{arXiv:2011.13411} (2020).
+
+\bibitem{AZ}
+M.~Amann and L.~Zoller,
+\doi{10.1016/j.matpur.2023.02.002}{The toral rank conjecture and variants of equivariant formality},
+\emph{J. Math. Pures Appl.} (9) \textbf{173} (2023), 43--95.
+
+\bibitem{ACC}
+G.~Ames, L.~Cagliero and M.~Cruz,
+\doi{10.1142/S0219498815500243}{Some remarks on graded nilpotent Lie algebras and the toral rank conjecture},
+\emph{J. Algebra Appl.} \textbf{14} (2015), no.~2, 1550024.
+
+\bibitem{ABI}
+L.~L.~Avramov, R.-O.~Buchweitz and S.~B.~Iyengar,
+\doi{10.1007/s00222-007-0041-6}{Class and rank of differential modules},
+\emph{Invent. Math.} \textbf{169} (2007), no.~1, 1--35.
+
+\bibitem{BHM}
+B.~Ben El Krafi, M.~R.~Hilali and M.~I.~Mamouni,
+\doi{10.1007/s40062-015-0114-y}{On Hilali's conjecture related to Halperin's},
+\emph{J. Homotopy Relat. Struct.} \textbf{11} (2016), 493--501.
+
+\bibitem{CJ}
+G.~Cairns and B.~Jessup,
+\doi{10.1080/00927879708825863}{New bounds on the Betti numbers of nilpotent Lie algebras},
+\emph{Comm. Algebra} \textbf{25} (1997), no.~2, 415--430.
+
+\bibitem{Carlsson}
+G.~Carlsson,
+\doi{10.1007/BFb0072815}{Free \((\Z/2)^k\)-actions and a problem in commutative algebra},
+in \emph{Transformation Groups, Pozna\'n 1985},
+Lecture Notes in Math. \textbf{1217}, Springer, Berlin, 1986, 79--83.
+
+\bibitem{DS}
+C.~Deninger and W.~Singhof,
+\doi{10.24033/bsmf.2087}{On the cohomology of nilpotent Lie algebras},
+\emph{Bull. Soc. Math. France} \textbf{116} (1988), no.~1, 3--14.
+
+\bibitem{FHT}
+Y.~F\'elix, S.~Halperin and J.-C.~Thomas,
+\doi{10.1007/978-1-4613-0105-9}{\emph{Rational Homotopy Theory}},
+Grad. Texts in Math. \textbf{205}, Springer, New York, 2001.
+
+\bibitem{FOT}
+Y.~F\'elix, J.~Oprea and D.~Tanr\'e,
+\doi{10.1093/oso/9780199206513.001.0001}{\emph{Algebraic Models in Geometry}},
+Oxford Grad. Texts Math. \textbf{17}, Oxford Univ. Press, Oxford, 2008.
+
+\bibitem{Hal}
+S.~Halperin,
+\doi{10.1017/CBO9781107359925.015}{Rational homotopy and torus actions},
+in \emph{Aspects of Topology},
+London Math. Soc. Lecture Note Ser. \textbf{93},
+Cambridge Univ. Press, Cambridge, 1985, 293--306.
+
+\bibitem{Hal87}
+S.~Halperin,
+\doi{10.5802/aif.1112}{Le complexe de Koszul en alg\`ebre et topologie},
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{37} (1987), no.~4, 77--97.
+
+\bibitem{Horrocks}
+G.~Horrocks,
+\doi{10.1112/plms/s3-14.4.689}{Vector bundles on the punctured spectrum of a local ring},
+\emph{Proc. London Math. Soc.} (3) \textbf{14} (1964), no.~4, 689--713.
+
+\bibitem{IW}
+S.~B.~Iyengar and M.~E.~Walker,
+\doi{10.4310/ACTA.2018.v221.n1.a4}{Examples of finite free complexes of small rank and small homology},
+\emph{Acta Math.} \textbf{221} (2018), no.~1, 143--158.
+
+\bibitem{Puppe}
+V.~Puppe,
+Multiplicative aspects of the Halperin--Carlsson conjecture,
+\emph{Georgian Math. J.} \textbf{16} (2009), no.~2, 369--379;
+\doi{10.48550/arXiv.0811.3517}{arXiv:0811.3517}.
+
+\bibitem{VB}
+K.~VandeBogert,
+Carlsson's conjecture and the generalized total rank conjecture in characteristic two,
+\doi{10.48550/arXiv.2607.22844}{arXiv:2607.22844} (2026).
+
+\bibitem{VW}
+K.~VandeBogert and M.~E.~Walker,
+\doi{10.1215/00127094-2024-0027}{The total rank conjecture in characteristic two},
+\emph{Duke Math. J.} \textbf{174} (2025), no.~2, 287--312.
+
+\bibitem{Walker}
+M.~E.~Walker,
+\doi{10.4007/annals.2017.186.2.6}{Total Betti numbers of modules of finite projective dimension},
+\emph{Ann. of Math.} (2) \textbf{186} (2017), no.~2, 641--646.
+
+\end{thebibliography}
+\end{document}

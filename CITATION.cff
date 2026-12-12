@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "Please cite the preprint by Qian Peng and Peiwei Wu."
+title: "Halperin's Toral Rank Conjecture in Rank Four"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+version: "1.0.0"
+date-released: "2026-12-13"
+repository-code: "https://github.com/zxcipo753/halperin-toral-rank-conjecture-rank-four"
+license: CC-BY-4.0
+keywords:
+  - toral rank conjecture
+  - almost free torus actions
+  - rational homotopy theory
+  - commutative differential graded algebras
+  - vector bundles
+  - nilpotent Lie algebras
+preferred-citation:
+  type: unpublished
+  title: "Halperin's Toral Rank Conjecture in Rank Four"
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  month: 12
+  version: "1.0.0"
+  url: "https://github.com/zxcipo753/halperin-toral-rank-conjecture-rank-four"

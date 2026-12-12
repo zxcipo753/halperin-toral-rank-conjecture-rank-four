@@ -1,0 +1,29 @@
+{
+  "title": "Halperin's Toral Rank Conjecture in Rank Four",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-13",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "Let A be a nonnegatively graded unital commutative differential graded algebra over a field of characteristic zero with finite, nonzero total cohomology. Adjoining exterior primitives for any four closed elements of degree two gives total cohomology dimension at least 16. This proves Halperin's toral rank conjecture in rank four. The proof uses the determinant of a rank-two kernel summand on punctured affine four-space to derive a perfect product pairing. The induced symplectic form on the odd kernel forces scalar action and leads to a complete intersection whose fiber has dimension 32, contradicting the assumed smaller dimension. For nilpotent Lie algebras of class at most three, the total cohomology dimension is at least two raised to the dimension of the center whenever the abelianization of the central quotient has dimension at most 16 or the center has dimension at most 120. Additional remarks include a short primitive-root proof of the Deninger-Singhof top-layer bound for positive gradings and a homogenization criterion in class four.",
+  "keywords": [
+    "toral rank conjecture",
+    "almost free torus actions",
+    "rational homotopy theory",
+    "commutative differential graded algebras",
+    "vector bundles",
+    "nilpotent Lie algebras"
+  ],
+  "language": "eng"
+}
