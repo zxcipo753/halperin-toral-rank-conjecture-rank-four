@@ -583,10 +583,18 @@ def bundle_tests():
         for v in range(-2, c - 5):
             w = c - 8 - v
             shifted_pair(c, v + 1, w + 2, v, w)
+    raw_sa = 0
     for a, b, c, d in product(range(-2, 3), repeat=4):
         plane((a, b, c, d), a + d)
-        # Add the symplectic adjoint, avoiding division by two.
-        check_self_adjoint((a + d, b - b, c - c, d + a))
+        is_sa = ((-c, a, -d, b) == (c, d, -a, -b))
+        is_scalar = (b == 0 and c == 0 and a == d)
+        need(is_sa == is_scalar, "raw symplectic self-adjoint predicate mismatch")
+        if is_sa:
+            raw_sa += 1
+        # Compute J^{-1} T^t J explicitly and add to T, avoiding division by two.
+        adj = (d, -b, -c, a)
+        check_self_adjoint((a + adj[0], b + adj[1], c + adj[2], d + adj[3]))
+    need(raw_sa == 5, "unexpected raw self-adjoint count")
     check_form(((0, 3), (-3, 0)))
     check_minimal(5, 2, 4)
     check_extension(2, 3, 4, 4)

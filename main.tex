@@ -127,17 +127,34 @@ holds for \(H(A/\fm A)\).
 \end{corollary}
 
 \begin{proof}
-For an action, take the map \(X_{T^4}\to BT^4\) from the Borel
-construction. The pullback of the universal principal bundle has total
-space \(ET^4\times X\simeq X\). In the rational model of this pullback
-the four circle generators transgress to the images of the polynomial
-generators of \(H^*(BT^4;\Q)\). Indeed \(K\) models the universal
-bundle over \(S\), and the pullback theorem applies over the simply
-connected base \(BT^4\) \cite{FHT,FOT}. This gives the stated fiber
-model, componentwise if necessary. For an almost free action on a finite
-CW complex the finiteness of rational Borel cohomology is the usual
-finiteness theorem for torus actions \cite{AP}. Theorem~\ref{thm:main}
-now applies.
+For an action, consider the Borel projection \(Y=X_{T^4}\to BT^4\) and
+pull back the universal principal \(T^4\)-bundle \(\pi:ET^4\to BT^4\)
+to obtain \(p:P=Y\times_{BT^4}ET^4\to Y\), where
+\(P=ET^4\times X\simeq X\). Choose closed polynomial forms
+\(\alpha_1,\ldots,\alpha_4\in A_{\mathrm{PL}}^2(BT^4)\) representing
+the generators of \(H^*(BT^4;\Q)\) and primitives
+\(\theta_1,\ldots,\theta_4\in A_{\mathrm{PL}}^1(ET^4)\) with
+\(d\theta_i=\pi^*\alpha_i\). Because \(ET^4\) is contractible and
+\(BT^4\) is simply connected, the Serre transgression
+\(d_2:H^1(T^4;\Q)\to H^2(BT^4;\Q)\) is an isomorphism, so the
+restrictions of \([\theta_1],\ldots,[\theta_4]\) generate the exterior
+algebra \(H^*(T^4;\Q)\). Pulling back along \(Y\to BT^4\) makes
+\(A=A_{\mathrm{PL}}(Y)\) a nonnegatively graded unital CDGA over \(S\)
+via \(t_i\mapsto a_i\), and the map
+\(A\otimes_S K\to A_{\mathrm{PL}}(P)\) sending \(b\mapsto p^*b\) and
+\(e_i\mapsto \mathrm{pr}_{ET^4}^*\theta_i\) is a quasi-isomorphism on
+each fiber over a point, hence a global quasi-isomorphism because the
+base \(BT^4\) of the universal fibration is simply connected of finite
+rational type (so no simple connectivity or nilpotency hypothesis on
+\(X\) is needed; see \cite[Proposition~15.8]{FHT} and
+\cite[Theorem~2.70]{FOT}). For an almost free action on a finite CW complex, finiteness of
+\(H^*(X_{T^4};\Q)\) follows from the Borel localization theorem
+\cite[Chapter~3, \S3.10]{AP}: finite generation over \(S\) comes from
+the Borel Serre spectral sequence, and compactness yields a finite
+cover by invariant neighborhoods of orbits with finite stabilizers on
+each of which every polynomial generator vanishes rationally, so a
+power of \(\fm\) annihilates \(H^*(X_{T^4};\Q)\). Theorem~\ref{thm:main}
+now applies, componentwise if \(X\) is disconnected.
 
 For the last assertion consider the augmentation
 \(A\otimes_S K\to A/\fm A\). Order the Sullivan generators so that
@@ -426,12 +443,12 @@ If \(\Gamma E\) is finite, then
 \(\Gamma(E^*)=\Hom_S(\Gamma E,S)\). Indeed a map of bundles gives
 a map on sections, and localization of the latter recovers the
 original map. Conversely a map of section modules gives compatible
-local maps and hence the asserted dual section. More generally the
-bundle associated on \(U_0\) to the dual of a finite graded module
-\(V\) has section module \(\Hom_S(V,S)\), by taking a finite
-presentation and using left exactness. Applying this twice to
-\(\bigwedge^{\rk E}\Gamma E\) proves finiteness for the determinant,
-since its restriction is already locally free of rank one.
+local maps and hence the asserted dual section. More generally, for a finite graded module \(V\), the coherent sheaf
+\(\widetilde{\Hom_S(V,S)}\) restricted to \(U_0\) has section module
+\(\Hom_S(V,S)\), by taking a finite presentation and using left
+exactness. Applying this twice to \(\bigwedge^{\rk E}\Gamma E\) proves
+finiteness for the determinant, since its restriction to \(U_0\) is
+already locally free of rank one.
 These operations cover all bundles used below.
 
 \begin{lemma}\label{lem:lines}
@@ -1171,12 +1188,15 @@ generators require independent quadratic parts in this splitting,
 so \(s=119\) and \(r+s=240\). This is a failure of the estimate for
 this construction. The actual cohomology dimension and the effect of
 other splittings are left open. In a distinct graded example, Ames, Cagliero and Cruz
-\cite[Propositions~3.8--3.9]{ACC} constructed a family indexed by
-\(n\ge17\) for which the coefficient length \(L(p)\) of every
-three-layer grading falls below the center bound; at \(n=17\) their
-algebra has \((a,b,r)=(22,1,189)\) and dimension \(212\), so
-\(b=1\) and the \(z=i\) test in Theorem~\ref{thm:three} passes
-throughout their family.
+\cite[Propositions~3.2, 3.8--3.9]{ACC} constructed a family indexed by
+\(n\ge17\) with graded layers \((n+3,\binom{n+1}{2}+3,2n+2)\) for
+which the coefficient length \(L(p)\) of every three-layer grading
+falls below the center bound. Among the three noncentral weight-two
+directions, only one bracket survives in \([\fh,\fh]\), so their
+invariants are \((a,b,r)=(n+5,1,(n+4)(n+1)/2)\) uniformly for all
+\(n\ge17\) (giving \((22,1,189)\) of dimension \(212\) at \(n=17\));
+in particular \(b=1\) forces \(C_3\le2\le a+2b\), so the \(z=i\) test
+in Theorem~\ref{thm:three} passes throughout their family.
 \end{remark}
 
 \subsection{A sufficient condition in class four}\label{sec:four}
@@ -1274,7 +1294,10 @@ totals give no lower bound on rational cohomology by themselves.
 
 Additional finite checks cover all \(16\) negative supports in the
 \Cech{} calculation, sample complementary monomials and degree shifts,
-the small rank possibilities, the trace and symplectic identities on
+the small rank possibilities, the wedge trace identity, raw symplectic
+self-adjointness predicate (confirming that exactly five of the
+\(625\) raw matrices in \(\{-2,\ldots,2\}^{2\times2}\) are
+self-adjoint, all scalar) and averaged-adjoint self-adjointness on all
 \(625\) matrices, and \(81\) monomial complete intersections.
 Each of \(53\) named negative controls requires a prescribed exception
 type and message. These calculations test particular instances of the

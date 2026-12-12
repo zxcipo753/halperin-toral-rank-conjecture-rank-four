@@ -2,7 +2,7 @@
 
 **Qian Peng** (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and **Peiwei Wu**
 
-Preprint · December 13, 2026 · Version 1.0.0 · [Repository](https://github.com/zxcipo753/halperin-toral-rank-conjecture-rank-four) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Preprint · December 13, 2026 · Version 1.1.0 · [Repository](https://github.com/zxcipo753/halperin-toral-rank-conjecture-rank-four) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Main result
 
