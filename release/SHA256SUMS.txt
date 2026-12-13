@@ -1,3 +1,0 @@
-b93c004ed5d1afa3a93ceaa816575c65dad2fd4e9b25fbb4673c184815653f82  main.pdf
-7506a8799effecf40b54edec5bb1abad363fde559a6ea9ad5581018b0f18592c  verify_toral_rank_four.py
-da77b4f11012f8933304a0ac9bda43277fb6f2641844c17c585ebd981f566f3a  halperin-toral-rank-conjecture-rank-four-v1.0.0.tar.gz
